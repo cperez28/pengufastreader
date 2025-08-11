@@ -1,0 +1,133 @@
+/* Pink palette + minimal layout */
+:root{
+  --pink-50:#fff1f5;
+  --pink-100:#ffe4ec;
+  --pink-200:#fecdd8;
+  --pink-300:#fda4c2;
+  --pink-400:#fb719b;
+  --pink-500:#f43f84;
+  --pink-600:#e11d73;
+  --pink-700:#be185d;
+  --ink:#111;
+  --muted:#6b7280;
+  --bg:#ffffff;
+  --card:#fff;
+  --ring: var(--pink-400);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--pink-50),#fff);
+}
+
+/* Single content layout when only RSVP is used */
+.content-single{
+  padding:2rem;
+  min-height:calc(100vh - 120px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.welcome{color:var(--muted);font-style:italic;font-size:1.1rem;text-align:center;max-width:50ch;}
+
+/* Control groups inside RSVP controls */
+.control-group{display:flex;align-items:center;gap:.3rem}
+
+/* Metrics display */
+#timeRemaining{margin-left:.5rem;font-size:.9rem;color:var(--muted);}
+
+/* Override button sizing for new controls */
+.rsvp-controls button{padding:.35rem .6rem;font-size:1rem;}
+#fontMinus,#fontPlus{font-weight:700;}
+
+/* Dark mode styles */
+body.dark{
+  background:#1a1a1a;
+  color:#f1f1f1;
+}
+.dark .topbar{
+  background:rgba(17,17,17,.85);
+  border-bottom-color:#333;
+}
+.dark .brand{color:var(--pink-400);}
+.dark .file-btn{background:var(--pink-600);color:#fff;}
+.dark .rsvp-card{background:#222;border-color:#444;color:#f1f1f1;}
+.dark .progress{background:#333;}
+.dark .progress #rsvpProgress{background:linear-gradient(90deg,var(--pink-500),var(--pink-700));}
+.dark .rsvp-controls button{background:var(--pink-600);}
+.topbar{
+  position:sticky;top:0;z-index:10;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:.6rem 1rem; gap:1rem; border-bottom:1px solid var(--pink-200);
+  background:rgba(255,255,255,.85); backdrop-filter:saturate(140%) blur(8px);
+}
+.brand{font-weight:800;color:var(--pink-700)}
+.controls{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.file-btn{background:var(--pink-500);color:#fff;padding:.45rem .7rem;border-radius:999px;cursor:pointer}
+.file-btn input{display:none}
+.overlay{position:fixed;inset:0;background:rgba(255,240,246,.85);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center}
+.rsvp-card{background:#fff;border:1px solid var(--pink-200);border-radius:16px;box-shadow:0 20px 40px rgba(190,24,93,.15);padding:1rem 1.5rem;min-width:70vw}
+.rsvp-word{font-size:7rem;letter-spacing:.02em;text-align:center;margin:1rem 0;font-weight:700}
+.rsvp-controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:center}
+.rsvp-controls input[type=range]{accent-color:var(--pink-500)}
+.rsvp-controls button{background:var(--pink-500);color:#fff;border:0;border-radius:10px;padding:.4rem .7rem;cursor:pointer}
+.progress{height:6px;background:var(--pink-100);border-radius:999px;margin-top:1rem}
+.progress #rsvpProgress{height:6px;background:linear-gradient(90deg,var(--pink-400),var(--pink-600));width:0;border-radius:999px}
+.footer{padding:1rem;text-align:center;color:var(--muted)}
+.highlight{background:linear-gradient(0deg, rgba(244,63,132,.25), rgba(244,63,132,.25))}
+/* Responsive */
+@media (max-width: 900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .rsvp-word{font-size:12vw}
+}
+
+/* Fix RSVP card to prevent movement and improve readability */
+.rsvp-card {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;}
+.rsvp-word {font-size:7rem;letter-spacing:.02em;text-align:center;margin:1rem 0;font-weight:700;min-height:8rem;display:flex;align-items:center;justify-content:center;}
+.rsvp-word .pivot {color:var(--pink-600);}
+.rsvp-word .number {color:var(--pink-500);}
+.rsvp-word .define {color:var(--pink-400);font-weight:800;}
+
+/* --- Enhancements v2 --- */
+.view .empty{color:var(--muted);font-style:italic}
+.rsvp-card{width:min(960px, 92vw);}
+.rsvp-word{
+  display:flex; align-items:center; justify-content:center;
+  min-height: 22vh; /* fixed vertical space to avoid jumps */
+  max-height: 30vh;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: clamp(32px, 9vw, 96px); line-height:1;
+  font-variant-ligatures: none;
+}
+.rsvp-word .token{padding:0 .08em}
+.rsvp-word .token.number{color:var(--pink-700)}
+.rsvp-word .token.define{background:linear-gradient(0deg, rgba(244,63,132,.25), rgba(244,63,132,.25))}
+.rsvp-word .pivot{color:var(--pink-600)}
+/* Proper noun tokens (names, uppercase initials) */
+.rsvp-word .token.proper{color:var(--pink-500); text-decoration:underline dotted var(--pink-200);}
+/* Long words (10+ characters) for cognitive load highlighting */
+.rsvp-word .token.long{color:var(--pink-400);}
+/* Number sentences in skim view */
+span.number{ color: var(--pink-600); font-weight:600; }
+/* Keep overlay hidden when not in RSVP */
+.overlay.hidden{display:none}
+
+.overlay.hidden{display:none !important}
+.rsvp-card{position:relative}
+.rsvp-word{will-change: contents}
+
+/* Context preview styling */
+.rsvp-context{
+  font-size:0.9rem;
+  color:var(--muted);
+  text-align:center;
+  margin-top:.3rem;
+  max-width:90%;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}

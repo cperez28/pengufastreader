@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengu Fast Reader</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- External libs (CDN). If you prefer local copies later, swap to /lib versions -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script>
+  <!-- pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";</script>
+  <!-- mammoth.js for DOCX -->
+  <script defer src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🐧 Pengu Fast Reader</div>
+  <div class="controls">
+    <label class="file-btn">
+      <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md" />
+      📄 Subir archivo
+    </label>
+    <div class="metrics">
+      <span id="percentRead">0%</span>
+      <span id="wpm">— WPM</span>
+      <span id="timeRemaining">—</span>
+    </div>
+    <label class="dark-toggle"><input type="checkbox" id="darkModeToggle"> 🌙 Modo oscuro</label>
+  </div>
+</header>
+
+<main id="mainContent" class="content-single">
+  <div id="welcome" class="welcome">Sube un archivo para comenzar.</div>
+</main>
+
+<!-- RSVP overlay -->
+<div id="rsvpOverlay" class="overlay hidden">
+  <div class="rsvp-card">
+    <div id="rsvpWord" class="rsvp-word">Cargando…</div>
+    <!-- Context preview: shows a few words before and after the current chunk for better comprehension -->
+    <div id="rsvpContext" class="rsvp-context"></div>
+    <div class="rsvp-controls">
+      <div class="control-group">
+        <label>Velocidad <input id="wpmCtrl" type="range" min="50" max="900" step="10" value="300"></label>
+        <button id="wpmMinus" title="Reducir velocidad">−</button>
+        <button id="wpmPlus" title="Aumentar velocidad">+</button>
+      </div>
+      <div class="control-group">
+        <label>Tamaño
+          <select id="chunkCtrl">
+            <option value="1">1 palabra</option>
+            <option value="2" selected>2 palabras</option>
+            <option value="3">3 palabras</option>
+            <option value="5">5 palabras</option>
+            <option value="sent">Oración completa</option>
+          </select>
+        </label>
+      </div>
+      <label class="pause-toggle"><input id="pauseKeyCtrl" type="checkbox" checked> Pausa en puntos clave</label>
+      <label class="accel-toggle"><input id="accelCtrl" type="checkbox"> Aceleración gradual</label>
+      <button id="fontMinus" title="Reducir tamaño de letra">A−</button>
+      <button id="fontPlus" title="Aumentar tamaño de letra">A+</button>
+      <button id="rsvpPlay">▶</button>
+      <button id="rsvpPause">⏸</button>
+      <button id="rsvpBack">⏪ 5</button>
+      <button id="rsvpFwd">⏩ 5</button>
+      <button id="rsvpClose">✖</button>
+    </div>
+    <div class="progress" id="progressBar"><div id="rsvpProgress"></div></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <small>100% local • GitHub Pages friendly • Guardado en tu navegador</small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
